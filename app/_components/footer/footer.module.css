@@ -1,0 +1,11 @@
+.container {
+  flex-shrink: 0;
+  height: 60px;
+  background-color: rgb(0, 21, 41);
+  text-align: center;
+  padding: 16px;
+}
+
+.title {
+  font-size: small;
+}
