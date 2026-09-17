@@ -1,9 +1,9 @@
-import "./global.css";
+import "./global.scss";
 import type { Metadata } from "next";
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import Header from './_components/header/Header';
 import Footer from './_components/footer/Footer';
-import styles from './layout.module.css';
+import styles from './layout.module.scss';
 
 export const metadata: Metadata = {
   title: "SRC-project",
