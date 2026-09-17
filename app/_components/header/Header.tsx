@@ -4,19 +4,20 @@ import {Menu, type MenuProps} from 'antd';
 import {useRouter} from 'next/navigation';
 import {useState} from 'react';
 
-type MenuItem = Required<MenuProps>['items'][number];
+type TMenuItem = Required<MenuProps>['items'][number];
 
-const menuItems: MenuItem[] = [
+const menuItems: TMenuItem[] = [
  {
     label: 'Услуги',
-    key: '/',
-    // icon: <MailOutlined />,
+    key: '/'
   },
   {
     label: 'Работы',
-    key: '/work',
-    // icon: <AppstoreOutlined />,
-    // disabled: true,
+    key: '/work'
+  },
+  {
+    label: 'О нас',
+    key: '/about'
   },
   {
     label: 'Контакты',
@@ -30,7 +31,6 @@ export default function Header() {
   const router = useRouter();
 
   const onClick: MenuProps['onClick'] = (e) => {
-    // console.log('Menu clicked ', e.key);
     setSelectedKey(e.key);
     router.push(e.key)
   };
