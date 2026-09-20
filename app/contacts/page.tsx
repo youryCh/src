@@ -1,5 +1,8 @@
 import styles from './page.module.scss';
 
+/**
+ * Contacts page.
+ */
 export default function Contacts() {
   return (
     <div className={styles.textCenter}>
