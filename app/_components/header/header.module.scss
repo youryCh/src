@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.menuContainer {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  height: 80px;
+  margin-left: 32px !important;
+  padding-top: 16px !important;
+}
+
+.signUpButton {
+  margin-left: 16px;
+}
+
+.divider {
+  margin-top: 0 !important;
+}
+
+.cursorPointer {
+  cursor: pointer;
+}

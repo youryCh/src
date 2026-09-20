@@ -1,5 +1,8 @@
 import styles from './page.module.scss';
 
+/**
+ * About page.
+ */
 export default function About() {
   return (
     <div className={styles.textCenter}>
