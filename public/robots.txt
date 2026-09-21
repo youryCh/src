@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Укажите адрес вашей карты сайта для роботов
-Sitemap: https://vash-site.ru
+Sitemap: https://specremcenter.ru

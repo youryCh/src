@@ -6,7 +6,6 @@ import Title from 'antd/es/typography/Title';
 import Text from 'antd/es/typography/Text';
 
 import {MAIN_TITLE} from '@/app/_utils/typography';
-import MainGenerator from '@/app/_components/icons/MainGenerator';
 import Phone from '@/app/_components/phone/Phone';
 import UspButtons from '@/app/_components/uspButtons/UspButtons';
 import {SERVICES} from '@/app/_utils/constants';
@@ -25,9 +24,12 @@ export default function Home() {
         <Title>{MAIN_TITLE}</Title>
         <Title level={2} style={{marginTop: 0}}>Ремонт и установка генераторов</Title>
 
-        <div className={styles.mainImage}>
-          <MainGenerator />
-        </div>
+        <Image
+          src="/main.svg"
+          alt="logo"
+          width={520} 
+          height={300}
+        />
 
         <div>
           <Text className={styles.mainText} style={{width: 576}}>
