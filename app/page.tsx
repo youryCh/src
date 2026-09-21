@@ -23,14 +23,15 @@ export default function Home() {
 
       <div className={styles.uspContainer}>
         <Title>{MAIN_TITLE}</Title>
+        <Title level={2} style={{marginTop: 0}}>Ремонт и установка генераторов</Title>
 
         <div className={styles.mainImage}>
           <MainGenerator />
         </div>
 
         <div>
-          <Text className={styles.mainText}>
-            Установка, ремонт и обслуживание дизельных и бензиновых генераторов.
+          <Text className={styles.mainText} style={{width: 576}}>
+            Обслуживание, ремонт, монтаж и подключение систем резервного и бесперебойного электроснабжения. Генераторы • АВР • ИБП
           </Text>
 
           <Space>
