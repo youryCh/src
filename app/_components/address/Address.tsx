@@ -1,8 +1,8 @@
 import {Space, Typography} from 'antd';
-import {PhoneOutlined, HomeOutlined} from '@ant-design/icons';
+import {HomeOutlined} from '@ant-design/icons';
 
-import {MAIN_ADDRESS, MAIN_PHONE} from '@/app/_utils/typography';
-import {formatPhoneForHref} from '@/app/_utils/helpers';
+import {MAIN_ADDRESS} from '@/app/_utils/typography';
+import Phone from '@/app/_components/phone/Phone';
 
 import styles from './address.module.scss';
 
@@ -17,13 +17,7 @@ export default function Address() {
         <Typography>{MAIN_ADDRESS}</Typography>
       </Space>
 
-      <Space>
-        <PhoneOutlined />
-
-        <a href={`tel:${formatPhoneForHref(MAIN_PHONE)}`}>
-          <Typography>{MAIN_PHONE}</Typography>
-        </a>
-      </Space>
+      <Phone className={styles.phone} />
     </Space>
   );
 }

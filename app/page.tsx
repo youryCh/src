@@ -1,5 +1,15 @@
+import {Fragment} from 'react';
+import {Card, Col, Divider, Row, Space} from 'antd';
+import {Meta} from 'antd/es/list/Item';
+import Image from 'next/image';
+import Title from 'antd/es/typography/Title';
+import Text from 'antd/es/typography/Text';
+
 import {MAIN_TITLE} from '@/app/_utils/typography';
 import MainGenerator from '@/app/_components/icons/MainGenerator';
+import Phone from '@/app/_components/phone/Phone';
+import UspButtons from '@/app/_components/uspButtons/UspButtons';
+import {SERVICES} from '@/app/_utils/constants';
 
 import styles from './layout.module.scss';
 
@@ -8,12 +18,66 @@ import styles from './layout.module.scss';
  */
 export default function Home() {
   return (
-    <div className={styles.textCenter}>
-      <h1>{MAIN_TITLE}</h1>
+    <Fragment>
+      {/** Уникальное торговое предложение */}
 
-      <div className={styles.mainImage}>
-        <MainGenerator />
+      <div className={styles.uspContainer}>
+        <Title>{MAIN_TITLE}</Title>
+
+        <div className={styles.mainImage}>
+          <MainGenerator />
+        </div>
+
+        <div>
+          <Text className={styles.mainText}>
+            Установка, ремонт и обслуживание дизельных и бензиновых генераторов.
+          </Text>
+
+          <Space>
+            <Text className={styles.mainText}>Телефон: </Text>
+            <Phone withIcon={false} />
+          </Space>
+        </div>
+
+        <div className={styles.buttons}>
+          <UspButtons className={styles.phone} />
+        </div>
       </div>
-    </div>
+
+      {/** Услуги */}
+
+      <Divider className={styles.services}>Наши услуги</Divider>
+
+      <Row gutter={[32, 32]}>
+        {SERVICES.map(({desc, id, img, title}) => (
+          <Col 
+            key={id} 
+            xs={24} 
+            sm={12} 
+            md={8}
+          >
+            <Card
+              className={styles.card}
+              cover={
+                <Image 
+                  alt={title} 
+                  src={img} 
+                  width="0"
+                  height="300"
+                  draggable={false}
+                />
+              }
+              hoverable
+            >
+              <Meta
+                className={styles.meta}
+                title={title}
+                description={desc}
+              />
+            </Card>
+          </Col>
+        ))}
+      </Row>
+    </Fragment>
   );
 }
