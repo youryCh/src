@@ -7,36 +7,17 @@ import Image from 'next/image';
 
 import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
 import Address from '@/app/_components/address/Address';
+import SignUpModal from '@/app/_components/modals/SignUpModal';
+import {DEFAULT_PATH, MENU_ITEMS} from '@/app/_utils/constants';
 
 import styles from './header.module.scss';
-
-type TMenuItem = Required<MenuProps>['items'][number];
-
-const menuItems: TMenuItem[] = [
- {
-    label: 'Услуги',
-    key: '/'
-  },
-  {
-    label: 'Работы',
-    key: '/work'
-  },
-  {
-    label: 'О нас',
-    key: '/about'
-  },
-  {
-    label: 'Контакты',
-    key: '/contacts'
-  }
-];
-const DEFAULT_PATH = '/';
 
 /**
  * Main header component.
  */
 export default function Header() {
   const [selectedKey, setSelectedKey] = useState<string>(DEFAULT_PATH);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const router = useRouter();
 
@@ -48,6 +29,14 @@ export default function Header() {
   const onLogoClick = () => {
     setSelectedKey(DEFAULT_PATH);
     router.push(DEFAULT_PATH);
+  };
+
+  const onModalCancel = () => {
+    setIsModalOpen(false);
+  };
+
+  const onSignUpClick = () => {
+    setIsModalOpen(true);
   };
 
   return (
@@ -67,7 +56,7 @@ export default function Header() {
             className={styles.menu}
             mode="horizontal"
             theme="light"
-            items={menuItems}
+            items={MENU_ITEMS}
             selectedKeys={[selectedKey]}
             onClick={onMenuClick}
           />
@@ -80,7 +69,7 @@ export default function Header() {
           <Button
             className={styles.signUpButton}
             type="primary"
-            danger
+            onClick={onSignUpClick}
           >
             Записаться
           </Button>
@@ -88,6 +77,8 @@ export default function Header() {
       </div>
 
       <Divider className={styles.divider} />
+
+      <SignUpModal open={isModalOpen} onCancel={onModalCancel} />
     </Fragment>
   );
 }

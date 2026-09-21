@@ -1,0 +1,48 @@
+'use client';
+
+import {type FC, Fragment, useState} from 'react';
+import {Button, Space} from 'antd';
+
+import Phone from '@/app/_components/phone/Phone';
+import SignUpModal from '@/app/_components/modals/SignUpModal';
+
+interface IUspButtons {
+  className?: string;
+}
+
+/**
+ * Uniq Selling Point buttons component.
+ */
+const UspButtons: FC<IUspButtons> = ({className}) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const onSignUpClick = () => {
+    setIsModalOpen(true);
+  };
+
+  const onModalCancel = () => {
+    setIsModalOpen(false);
+  };
+
+  return (
+    <Fragment>
+      <Space>
+        <Button
+          type="primary"
+          size="large"
+          onClick={onSignUpClick}
+        >
+          Записаться
+        </Button>
+
+        <Button type="primary" size="large">
+          <Phone className={className} />
+        </Button>
+      </Space>
+
+      <SignUpModal open={isModalOpen} onCancel={onModalCancel} />
+    </Fragment>
+  );
+};
+
+export default UspButtons;

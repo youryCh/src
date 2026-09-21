@@ -1,3 +1,5 @@
+import TemporalText from '@/app/_components/temporalText/TemporalText';
+
 import styles from './page.module.scss';
 
 /**
@@ -9,6 +11,8 @@ export default function Work() {
       <h1>
         Работы
       </h1>
+
+      <TemporalText />
     </div>
   );
 }
