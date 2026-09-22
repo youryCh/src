@@ -21,15 +21,19 @@ export default function Home() {
       {/** Уникальное торговое предложение */}
 
       <div className={styles.uspContainer}>
-        <Title>{MAIN_TITLE}</Title>
-        <Title level={2} style={{marginTop: 0}}>Ремонт и установка генераторов</Title>
+        <Title style={{margin: 0}}>{MAIN_TITLE}</Title>
+        <Title level={2} style={{margin: 0}}>Ремонт и установка генераторов</Title>
 
-        <Image
-          src="/main.svg"
-          alt="logo"
-          width={520} 
-          height={300}
-        />
+        <div className={styles.homeImageContainer}>
+          <Image
+            className={styles.homeImage}
+            src="/homePageImg.svg"
+            alt="Home page image"
+            width={800} 
+            height={300}
+            priority 
+          />
+        </div>
 
         <div>
           <Text className={styles.mainText} style={{width: 576}}>
