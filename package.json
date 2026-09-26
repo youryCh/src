@@ -16,7 +16,6 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@ant-design/icons": "~6.3.4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

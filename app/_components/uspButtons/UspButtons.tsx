@@ -36,7 +36,7 @@ const UspButtons: FC<IUspButtons> = ({className}) => {
         </Button>
 
         <Button type="primary" size="large">
-          <Phone className={className} />
+          <Phone className={className} withIcon={false} />
         </Button>
       </Space>
 

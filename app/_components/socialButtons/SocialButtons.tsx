@@ -1,7 +1,5 @@
 import {Button, Space} from 'antd';
-
-import VkIcon from '@/app/_components/icons/VkIcon';
-import MaxIcon from '@/app/_components/icons/MaxIcon';
+import Image from 'next/image';
 
 /**
  * Social networks buttons component.
@@ -12,7 +10,14 @@ export default function SocialButtons() {
       <Button 
         type="link" 
         shape="circle" 
-        icon={<VkIcon />} 
+        icon={
+          <Image
+            alt="vk icon"
+            src="/vk.svg"
+            width="30"
+            height="30"
+          />
+        } 
         href="https://vk.ru"
         target="_blank"
       />
@@ -20,7 +25,14 @@ export default function SocialButtons() {
       <Button 
         type="link" 
         shape="circle" 
-        icon={<MaxIcon />} 
+        icon={
+          <Image
+            alt="max icon"
+            src="/max.svg"
+            width="30"
+            height="30"
+          />
+        }
         href="https://web.max.ru"
         target="_blank"
       />
