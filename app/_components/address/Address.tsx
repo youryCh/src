@@ -1,5 +1,5 @@
 import {Space, Typography} from 'antd';
-import {HomeOutlined} from '@ant-design/icons';
+import Image from 'next/image';
 
 import {MAIN_ADDRESS} from '@/app/_utils/typography';
 import Phone from '@/app/_components/phone/Phone';
@@ -13,7 +13,13 @@ export default function Address() {
   return (
     <Space className={styles.container} vertical>
       <Space>
-        <HomeOutlined />
+        <Image
+          alt="home image"
+          src="/home.svg"
+          width="18"
+          height="18"
+        />
+
         <Typography>{MAIN_ADDRESS}</Typography>
       </Space>
 

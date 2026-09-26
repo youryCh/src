@@ -1,12 +1,14 @@
-'use client';
-
 import type {FC} from 'react';
 import {Space} from 'antd';
-import {PhoneOutlined} from '@ant-design/icons';
+import Image from 'next/image';
 
 import {formatPhoneForHref} from '@/app/_utils/helpers';
 import {MAIN_PHONE} from '@/app/_utils/typography';
 
+/**
+ * @prop {string} [className] style.
+ * @prop {boolean} [withIcon] phone icon flag.
+ */
 interface IPhone {
   className?: string;
   withIcon?: boolean;
@@ -17,7 +19,14 @@ interface IPhone {
  */
 const Phone: FC<IPhone> = ({className, withIcon = true}) => (
   <Space>
-    {withIcon && <PhoneOutlined />}
+    {withIcon && (
+      <Image
+        alt="phone image"
+        src="/phone.svg"
+        width="18"
+        height="18"
+      />
+    )}
 
     <a href={`tel:${formatPhoneForHref(MAIN_PHONE)}`}>
       <span className={className}>{MAIN_PHONE}</span>
