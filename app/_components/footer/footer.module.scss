@@ -16,7 +16,18 @@
   text-align: center;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    height: auto;
+    padding: 16px 32px;
+  }
+}
+
+@media (max-width: 480px) {
   .container {
     display: flex;
     flex-direction: column;

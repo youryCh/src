@@ -1,4 +1,10 @@
-@media (max-width: 400px) {
+@media (max-width: 768px) {
+  .submitButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
   .submitButton {
     width: 100%;
   }
