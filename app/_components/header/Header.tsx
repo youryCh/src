@@ -78,7 +78,7 @@ export default function Header() {
 
       <Divider className={styles.divider} />
 
-      <SignUpModal open={isModalOpen} onCancel={onModalCancel} />
+      <SignUpModal isOpen={isModalOpen} onCancel={onModalCancel} />
     </Fragment>
   );
 }

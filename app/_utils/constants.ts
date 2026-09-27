@@ -1,6 +1,7 @@
 import type {TMenuItem} from '@/app/_types/common';
 
 export const DEFAULT_PATH = '/';
+export const POLICY_LAST_UPDATED = '27 сентября 2026 г.';
 
 export const SERVICES = [
   {id: 1, title: 'Ремонт генераторов', desc: 'Description 1', img: '/repair.svg'},
@@ -8,7 +9,7 @@ export const SERVICES = [
   {id: 3, title: 'Ремонт АВР и ИБП', desc: 'Description 3', img: '/electronicsRepair.svg'},
   {id: 4, title: 'Обслуживание генераторов', desc: 'Description 4', img: '/service.svg'},
   {id: 5, title: 'Заказать генератор и установку', desc: 'Description 5', img: '/electronicsRepair.svg'},
-  {id: 6, title: 'Комплектующие и запчасти', desc: 'Description 6', img: '/electronicsRepair.svg'}
+  {id: 6, title: 'Комплектующие и запчасти', desc: 'Description 6', img: '/parts.svg'}
 ];
 
 export const MENU_ITEMS: TMenuItem[] = [

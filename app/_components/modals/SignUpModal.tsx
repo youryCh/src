@@ -1,24 +1,21 @@
 'use client';
 
 import {Fragment, useState, type FC} from 'react';
-import {Modal, Form, Select, Input, notification} from 'antd';
+import {Modal, Form, Select, Input, notification, Checkbox} from 'antd';
 
 import {SERVICE_TYPE} from '@/app/_utils/constants';
+import {MESSAGE_TYPE} from '@/app/_types/enums';
 
-/**
- * @prop {boolean} open open modal flag.
- * @prop {() => void} onCancel cancel modal handler.
- */
-interface ISignupModal {
-  open: boolean;
-  onCancel: () => void;
-}
+import PrivacyModal from './PrivacyModal';
+import type {IModalProps} from './types';
 
 /**
  * Sign up modal window.
  */
-const SignUpModal: FC<ISignupModal> = ({open, onCancel}) => {
+const SignUpModal: FC<IModalProps> = ({isOpen, onCancel}) => {
   const [loading, setLoading] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [form] = Form.useForm();
   const [api, contextHolder] = notification.useNotification();
@@ -40,6 +37,7 @@ const SignUpModal: FC<ISignupModal> = ({open, onCancel}) => {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
+          messageType: MESSAGE_TYPE.SIGNUP,
           serviceType: values.serviceType,
           address: values.address,
           name: values.name,
@@ -61,7 +59,6 @@ const SignUpModal: FC<ISignupModal> = ({open, onCancel}) => {
     }
   };
 
-
   const normalizePhone = (value: string) => {
     if (!value) return value;
 
@@ -79,12 +76,14 @@ const SignUpModal: FC<ISignupModal> = ({open, onCancel}) => {
   return (
     <Fragment>
       {contextHolder}
+
       <Modal
         title="Записаться"
         cancelText="Отменить"
         okText="Отправить"
-        open={open}
+        open={isOpen}
         loading={loading}
+        okButtonProps={{disabled: !isChecked}}
         onOk={onModalOk}
         onCancel={modalCloseHandler}
       >
@@ -92,17 +91,26 @@ const SignUpModal: FC<ISignupModal> = ({open, onCancel}) => {
           <Form.Item name="serviceType" label="Услуга">
             <Select
               placeholder="Выберите услугу"
+              size="large"
               options={SERVICE_TYPE}
               allowClear
             />
           </Form.Item>
 
           <Form.Item name="address" label="Ваш адрес">
-            <Input placeholder="Введите адрес" allowClear />
+            <Input
+              placeholder="Введите адрес"
+              size="large"
+              allowClear
+            />
           </Form.Item>
 
           <Form.Item name="name" label="Ваше имя">
-            <Input placeholder="Введите имя" allowClear />
+            <Input
+              placeholder="Введите имя"
+              size="large"
+              allowClear
+            />
           </Form.Item>
 
           <Form.Item
@@ -120,12 +128,40 @@ const SignUpModal: FC<ISignupModal> = ({open, onCancel}) => {
           >
             <Input
               type="tel"
+              size="large"
               maxLength={18}
               allowClear
             />
           </Form.Item>
+
+          <Form.Item
+            name="agreement"
+            valuePropName="checked"
+            rules={[
+              {
+                validator: (_, value) =>
+                  value ? Promise.resolve() : Promise.reject(new Error('Необходимо согласие на обработку данных'))
+              }
+            ]}
+          >
+            <Checkbox checked={isChecked} onChange={(e) => setIsChecked(e.target.checked)}>
+              {`Я согласен на обработку `}
+
+              <a 
+                href="#privacy" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsModalOpen(true);
+                }}
+              >
+                персональных данных
+              </a>
+            </Checkbox>
+          </Form.Item>
         </Form>
       </Modal>
+
+      <PrivacyModal isOpen={isModalOpen} onCancel={() => setIsModalOpen(false)} />
     </Fragment>
   );
 };
