@@ -1,4 +1,4 @@
-import {Col, Flex} from 'antd';
+import {Col, Row} from 'antd';
 import styles from './page.module.scss';
 import Title from 'antd/es/typography/Title';
 import Paragraph from 'antd/es/typography/Paragraph';
@@ -13,15 +13,15 @@ import ContactForm from '@/app/_components/contactForm/ContactForm';
 export default function Contacts() {
   return (
     <div className={styles.textCenter}>
-      <Title level={2}>Контакты</Title>
+      <Title className={styles.mainTitle} level={2}>Контакты</Title>
 
-      <Title className={styles.subtitle} level={3}>
+      <Title className={styles.subTitle} level={3}>
         Все предложения о партнерстве или сотрудничестве вы можете присылать нам на почту по ссылке ниже или обращаться по телефону, указанному в шапке сайта.
       </Title>
 
-      <Flex gap={32}>
+      <Row gutter={[32, 32]}>
         <Col
-          style={{minWidth: 340}} 
+          className={styles.addressLeftItem}
           xs={24}
           sm={12}
         >
@@ -32,13 +32,13 @@ export default function Contacts() {
         </Col>
 
         <Col
-          style={{minWidth: 340}}
+          className={styles.addressRightItem}
           xs={24}
           sm={12}
         >
           <ContactForm />
         </Col>
-      </Flex>
+      </Row>
     </div>
   );
 }

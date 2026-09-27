@@ -1,42 +1,38 @@
 'use client';
 
-import {Menu, type MenuProps, Divider, Button, Space} from 'antd';
+import {Menu, type MenuProps, Divider, Button, Space, Drawer} from 'antd';
 import {useRouter} from 'next/navigation';
-import {Fragment, useState} from 'react';
+import {type FC, Fragment, useState} from 'react';
 import Image from 'next/image';
 
 import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
 import Address from '@/app/_components/address/Address';
 import SignUpModal from '@/app/_components/modals/SignUpModal';
 import {DEFAULT_PATH, MENU_ITEMS} from '@/app/_utils/constants';
+import {MAIN_TITLE} from '@/app/_utils/typography';
 
 import styles from './header.module.scss';
 
 /**
  * Main header component.
  */
-export default function Header() {
-  const [selectedKey, setSelectedKey] = useState<string>(DEFAULT_PATH);
+const Header: FC = () => {
+  const [selectedKey, setSelectedKey] = useState(DEFAULT_PATH);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const router = useRouter();
 
   const onMenuClick: MenuProps['onClick'] = (e) => {
     setSelectedKey(e.key);
-    router.push(e.key)
+    router.push(e.key);
+    setIsMobileMenuOpen(false);
   };
 
   const onLogoClick = () => {
     setSelectedKey(DEFAULT_PATH);
     router.push(DEFAULT_PATH);
-  };
-
-  const onModalCancel = () => {
-    setIsModalOpen(false);
-  };
-
-  const onSignUpClick = () => {
-    setIsModalOpen(true);
+    setIsMobileMenuOpen(false);
   };
 
   return (
@@ -53,7 +49,7 @@ export default function Header() {
           />
 
           <Menu
-            className={styles.menu}
+            className={styles.desktopMenu}
             mode="horizontal"
             theme="light"
             items={MENU_ITEMS}
@@ -62,23 +58,77 @@ export default function Header() {
           />
         </div>
 
-        <Space>
-          <Address />
-          <SocialButtons />
+        <Space className={styles.rightActions}>
+          <div className={styles.desktopInfo}>
+            <Address />
+            <SocialButtons />
+          </div>
 
           <Button
             className={styles.signUpButton}
             type="primary"
-            onClick={onSignUpClick}
+            onClick={() => setIsModalOpen(true)}
           >
             Записаться
           </Button>
+
+          <Button
+            className={styles.burgerButton}
+            type="text"
+            icon={
+              <Image
+                alt="menu"
+                src="/menu.svg"
+                width="40"
+                height="40"
+              />
+            }
+            onClick={() => setIsMobileMenuOpen(true)}
+          />
         </Space>
       </div>
 
+      <Drawer
+        className={styles.drawer}
+        placement="top"
+        size={500}
+        title={MAIN_TITLE}
+        closable={{placement: 'end'}}
+        open={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      >
+        <Menu
+          mode="vertical"
+          theme="light"
+          style={{borderInlineEnd: 'none', fontSize: 16}}
+          items={MENU_ITEMS}
+          selectedKeys={[selectedKey]}
+          onClick={onMenuClick}
+        />
+
+        <div className={styles.mobileInfo}>
+          <Divider />
+          <Address />
+
+          <div style={{marginTop: 16}}>
+            <SocialButtons />
+          </div>
+
+          <Button
+            className={styles.signUpButtonMobile}
+            type="primary"
+            onClick={() => setIsModalOpen(true)}
+          >
+            Записаться
+          </Button>
+        </div>
+      </Drawer>
+
       <Divider className={styles.divider} />
 
-      <SignUpModal isOpen={isModalOpen} onCancel={onModalCancel} />
+      <SignUpModal isOpen={isModalOpen} onCancel={() => setIsModalOpen(false)} />
     </Fragment>
   );
 }
+
+export default Header;
