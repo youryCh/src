@@ -5,3 +5,9 @@
 .phone {
   font-size: 14px;
 }
+
+@media (max-width: 1080px) {
+  .container {
+    display: none !important;
+  }
+}

@@ -56,7 +56,25 @@
   margin-top: 24px;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 768px) {
+  .desktopMenu {
+    display: none !important;
+  }
+
+  .desktopInfo {
+    display: none !important;
+  }
+
+  .burgerButton {
+    display: inline-flex !important;
+  }
+
+  .signUpButton {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
   .desktopMenu {
     display: none !important;
   }

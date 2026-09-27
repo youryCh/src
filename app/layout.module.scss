@@ -77,7 +77,39 @@
   height: auto;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mainTitle {
+    margin: 0 0 40px 0 !important;
+    font-size: 30px !important;
+    text-align: center;
+  }
+
+  .subTitle {
+    font-size: 20px !important;
+  }
+
+  .phoneContainer {
+    display: flex !important;
+    justify-content: center;
+  }
+
+  .mainText {
+    font-size: 18px !important;
+    width: 100% !important;
+    text-align: center;
+  }
+
+  .services {
+    font-size: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
   .container {
     display: flex;
     flex-direction: column;
