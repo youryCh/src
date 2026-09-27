@@ -7,6 +7,8 @@ import TextArea from 'antd/es/input/TextArea';
 import PrivacyModal from '@/app/_components/modals/PrivacyModal';
 import {MESSAGE_TYPE} from '@/app/_types/enums';
 
+import styles from './contactForm.module.scss';
+
 /**
  * @prop {string} email User email.
  * @prop {string} name User name.
@@ -142,6 +144,7 @@ const ContactForm: FC = () => {
 
         <Form.Item>
           <Button
+            className={styles.submitButton}
             type="primary"
             htmlType="submit"
             loading={loading}

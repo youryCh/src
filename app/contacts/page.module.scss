@@ -4,8 +4,8 @@
   align-items: center;
 }
 
-.subtitle {
-  width: 650px;
+.subTitle {
+  width: 690px;
   margin-bottom: 32px !important;
 }
 
@@ -15,4 +15,33 @@
 
 .container {
   display: flex;
+}
+
+.addressLeftItem {
+  min-width: 340px !important;
+}
+
+.addressRightItem {
+  min-width: 340px !important;
+}
+
+@media (max-width: 400px) {
+  .subtitle {
+    width: 100%;
+    margin-bottom: 32px !important;
+  }
+
+  .mainTitle {
+    margin: 0 !important;
+    font-size: 30px !important;
+  }
+
+  .subTitle {
+    font-size: 20px !important;
+    width: 100%;
+  }
+
+  .addressLeftItem {
+    text-align: center;
+  }
 }

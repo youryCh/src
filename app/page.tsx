@@ -4,6 +4,7 @@ import {Meta} from 'antd/es/list/Item';
 import Image from 'next/image';
 import Title from 'antd/es/typography/Title';
 import Text from 'antd/es/typography/Text';
+import Paragraph from 'antd/es/typography/Paragraph';
 
 import {MAIN_TITLE} from '@/app/_utils/typography';
 import Phone from '@/app/_components/phone/Phone';
@@ -21,8 +22,8 @@ export default function Home() {
       {/** Уникальное торговое предложение */}
 
       <div className={styles.uspContainer}>
-        <Title style={{margin: 0}}>{MAIN_TITLE}</Title>
-        <Title level={2} style={{margin: 0}}>Ремонт и установка генераторов</Title>
+        <Title className={styles.mainTitle}>{MAIN_TITLE}</Title>
+        <Title className={styles.subTitle} level={2}>Ремонт и установка генераторов</Title>
 
         <div className={styles.homeImageContainer}>
           <Image
@@ -36,12 +37,12 @@ export default function Home() {
         </div>
 
         <div>
-          <Text className={styles.mainText} style={{width: 576}}>
+          <Paragraph className={styles.mainText}>
             Обслуживание, ремонт, монтаж и подключение систем резервного и бесперебойного электроснабжения. Генераторы • АВР • ИБП
-          </Text>
+          </Paragraph>
 
-          <Space>
-            <Text className={styles.mainText}>Телефон: </Text>
+          <Space className={styles.phoneContainer}>
+            <Text className={styles.phoneText}>Телефон: </Text>
             <Phone withIcon={false} />
           </Space>
         </div>

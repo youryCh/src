@@ -26,3 +26,50 @@
 .cursorPointer {
   cursor: pointer;
 }
+
+.burgerButton {
+  display: none !important; 
+}
+
+.desktopMenu {
+  display: block;
+  height: 80px;
+  margin-left: 32px !important;
+  padding-top: 16px !important;
+}
+
+.desktopInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mobileInfo {
+  margin-top: auto;
+}
+
+.drawer {
+  text-align: center;
+}
+
+.signUpButtonMobile {
+  margin-top: 24px;
+}
+
+@media (max-width: 400px) {
+  .desktopMenu {
+    display: none !important;
+  }
+
+  .desktopInfo {
+    display: none !important;
+  }
+
+  .burgerButton {
+    display: inline-flex !important;
+  }
+
+  .signUpButton {
+    display: none !important;
+  }
+}
