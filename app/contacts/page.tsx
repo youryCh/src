@@ -1,6 +1,11 @@
-import TemporalText from '@/app/_components/temporalText/TemporalText';
-
+import {Col, Flex} from 'antd';
 import styles from './page.module.scss';
+import Title from 'antd/es/typography/Title';
+import Paragraph from 'antd/es/typography/Paragraph';
+
+import {MAIN_ADDRESS, MAIN_PHONE} from '@/app/_utils/typography';
+import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
+import ContactForm from '@/app/_components/contactForm/ContactForm';
 
 /**
  * Contacts page.
@@ -8,11 +13,32 @@ import styles from './page.module.scss';
 export default function Contacts() {
   return (
     <div className={styles.textCenter}>
-      <h1>
-        Контакты
-      </h1>
+      <Title level={2}>Контакты</Title>
 
-      <TemporalText />
+      <Title className={styles.subtitle} level={3}>
+        Все предложения о партнерстве или сотрудничестве вы можете присылать нам на почту по ссылке ниже или обращаться по телефону, указанному в шапке сайта.
+      </Title>
+
+      <Flex gap={32}>
+        <Col
+          style={{minWidth: 340}} 
+          xs={24}
+          sm={12}
+        >
+          <Paragraph className={styles.paragraph}>{MAIN_ADDRESS}</Paragraph>
+          <Paragraph className={styles.paragraph}>{`Телефон: ${MAIN_PHONE}`}</Paragraph>
+          <Paragraph>Наши соцсети:</Paragraph>
+          <SocialButtons />
+        </Col>
+
+        <Col
+          style={{minWidth: 340}}
+          xs={24}
+          sm={12}
+        >
+          <ContactForm />
+        </Col>
+      </Flex>
     </div>
   );
 }

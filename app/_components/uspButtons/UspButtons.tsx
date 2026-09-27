@@ -40,7 +40,7 @@ const UspButtons: FC<IUspButtons> = ({className}) => {
         </Button>
       </Space>
 
-      <SignUpModal open={isModalOpen} onCancel={onModalCancel} />
+      <SignUpModal isOpen={isModalOpen} onCancel={onModalCancel} />
     </Fragment>
   );
 };

@@ -58,17 +58,17 @@ export default function Home() {
       <Row gutter={[32, 32]}>
         {SERVICES.map(({desc, id, img, title}) => (
           <Col 
-            key={id} 
-            xs={24} 
-            sm={12} 
+            key={id}
+            xs={24}
+            sm={12}
             md={8}
           >
             <Card
               className={styles.card}
               cover={
                 <Image 
-                  alt={title} 
-                  src={img} 
+                  alt={title}
+                  src={img}
                   width="0"
                   height="300"
                   draggable={false}
