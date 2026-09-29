@@ -13,11 +13,12 @@ import styles from './socialButtons.module.scss';
 const SocialButtons: FC = () => (
   <Space>
     <Button
-      className={styles.phoneIcon}
+      className={styles.phoneButton}
       type="link" 
       shape="circle" 
       icon={
         <Image
+          className={styles.phoneIcon}
           alt="phone icon"
           src="/phoneCircle.svg"
           width="30"
@@ -32,6 +33,7 @@ const SocialButtons: FC = () => (
       shape="circle" 
       icon={
         <Image
+          className={styles.vkIcon}
           alt="vk icon"
           src="/vk.svg"
           width="30"
@@ -47,6 +49,7 @@ const SocialButtons: FC = () => (
       shape="circle" 
       icon={
         <Image
+          className={styles.maxIcon}
           alt="max icon"
           src="/max.svg"
           width="30"

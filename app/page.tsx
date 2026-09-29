@@ -72,7 +72,7 @@ export default function Home() {
                   alt={title}
                   src={img}
                   width="0"
-                  height="300"
+                  height="220"
                   draggable={false}
                 />
               }

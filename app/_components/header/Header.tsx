@@ -88,10 +88,11 @@ const Header: FC = () => {
         </Space>
       </div>
 
+      {/** Mobile menu */}
       <Drawer
         className={styles.drawer}
         placement="top"
-        size={500}
+        size={450}
         title={MAIN_TITLE}
         closable={{placement: 'end'}}
         open={isMobileMenuOpen}
@@ -117,6 +118,7 @@ const Header: FC = () => {
           <Button
             className={styles.signUpButtonMobile}
             type="primary"
+            size="large"
             onClick={() => setIsModalOpen(true)}
           >
             Записаться
