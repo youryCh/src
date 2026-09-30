@@ -1,5 +1,3 @@
-import type {TMenuItem} from '@/app/_types/common';
-
 export const DEFAULT_PATH = '/';
 export const POLICY_LAST_UPDATED = '27 сентября 2026 г.';
 
@@ -39,25 +37,6 @@ export const SERVICES = [
     title: 'Комплектующие и запчасти',
     desc: 'Широкий ассортимент оригинальных деталей и качественных аналогов в наличии. Подберем всё необходимое под вашу модель.',
     img: '/parts.svg'
-  }
-];
-
-export const MENU_ITEMS: TMenuItem[] = [
- {
-    label: 'Услуги',
-    key: '/'
-  },
-  {
-    label: 'Работы',
-    key: '/work'
-  },
-  {
-    label: 'О нас',
-    key: '/about'
-  },
-  {
-    label: 'Контакты',
-    key: '/contacts'
   }
 ];
 
