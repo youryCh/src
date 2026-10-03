@@ -44,6 +44,12 @@
   gap: 16px;
 }
 
+.mobileMenu {
+  display: block;
+  border-inline-end: none !important;
+  font-size: 18px !important;
+}
+
 .mobileInfo {
   margin-top: auto;
 }
@@ -57,9 +63,9 @@
 }
 
 @media (max-width: 768px) {
-  .desktopMenu {
-    display: none !important;
-  }
+  // .desktopMenu {
+  //   display: none !important;
+  // }
 
   .desktopInfo {
     display: none !important;
@@ -75,9 +81,9 @@
 }
 
 @media (max-width: 480px) {
-  .desktopMenu {
-    display: none !important;
-  }
+  // .desktopMenu {
+  //   display: none !important;
+  // }
 
   .desktopInfo {
     display: none !important;

@@ -5,6 +5,7 @@ import {AntdRegistry} from '@ant-design/nextjs-registry';
 import {MAIN_TITLE} from '@/app/_utils/typography';
 import Header from '@/app/_components/header/Header';
 import Footer from '@/app/_components/footer/Footer';
+import MessageFloatButton from '@/app/_components/messageFloatButton/MessageFloatButton';
 
 import styles from './layout.module.scss';
 
@@ -28,6 +29,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </main>
 
           <Footer />
+
+          <MessageFloatButton />
         </AntdRegistry>
       </body>
     </html>
