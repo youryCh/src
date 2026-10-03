@@ -1,0 +1,20 @@
+.desktopMenu {
+  border-bottom: 1px solid transparent !important;
+
+  :global(.ant-menu-item-selected)::after,
+  :global(.ant-menu-item-active)::after {
+    bottom: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktopMenu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .desktopMenu {
+    display: none !important;
+  }
+}
