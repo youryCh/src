@@ -1,4 +1,6 @@
-import TemporalText from '@/app/_components/temporalText/TemporalText';
+import Title from 'antd/es/typography/Title';
+
+import WorkMasonry from '@/app/_components/masonry/WorkMasonry';
 
 import styles from './page.module.scss';
 
@@ -7,12 +9,10 @@ import styles from './page.module.scss';
  */
 export default function Work() {
   return (
-    <div className={styles.textCenter}>
-      <h1>
-        Работы
-      </h1>
+    <div className={styles.container}>
+      <Title className={styles.textCenter} level={2}>Наши работы</Title>
 
-      <TemporalText />
+      <WorkMasonry />
     </div>
   );
 }
