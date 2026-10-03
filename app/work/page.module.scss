@@ -1,5 +1,8 @@
-.textCenter {
+.container {
   display: flex;
   flex-direction: column;
-  align-items: center;
+}
+
+.textCenter {
+  text-align: center;
 }
