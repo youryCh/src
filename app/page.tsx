@@ -6,9 +6,10 @@ import Title from 'antd/es/typography/Title';
 import Text from 'antd/es/typography/Text';
 import Paragraph from 'antd/es/typography/Paragraph';
 
-import {MAIN_TITLE} from '@/app/_utils/typography';
 import Phone from '@/app/_components/phone/Phone';
 import UspButtons from '@/app/_components/uspButtons/UspButtons';
+import WorkDescription from '@/app/_components/wokrDescription/WorkDescription';
+import {MAIN_TITLE} from '@/app/_utils/typography';
 import {SERVICES} from '@/app/_utils/constants';
 
 import styles from './layout.module.scss';
@@ -19,8 +20,6 @@ import styles from './layout.module.scss';
 export default function Home() {
   return (
     <Fragment>
-      {/** Уникальное торговое предложение */}
-
       <div className={styles.uspContainer}>
         <Title className={styles.mainTitle}>{MAIN_TITLE}</Title>
         <Title className={styles.subTitle} level={2}>Ремонт и установка генераторов</Title>
@@ -29,7 +28,7 @@ export default function Home() {
           <Image
             className={styles.homeImage}
             src="/homePageImg.svg"
-            alt="Home page image"
+            alt=""
             width={800} 
             height={300}
             priority 
@@ -88,6 +87,8 @@ export default function Home() {
           </Col>
         ))}
       </Row>
+
+      <WorkDescription />
     </Fragment>
   );
 }
