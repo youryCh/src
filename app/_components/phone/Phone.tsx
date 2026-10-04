@@ -5,6 +5,8 @@ import Image from 'next/image';
 import {formatPhoneForHref} from '@/app/_utils/helpers';
 import {MAIN_PHONE} from '@/app/_utils/typography';
 
+import styles from './phone.module.scss';
+
 /**
  * @prop {string} [className] style.
  * @prop {boolean} [withIcon] phone icon flag.
@@ -21,7 +23,8 @@ const Phone: FC<IPhone> = ({className, withIcon = true}) => (
   <Space>
     {withIcon && (
       <Image
-        alt="phone image"
+        className={styles.invertIcon}
+        alt="кнопка позвонить"
         src="/phone.svg"
         width="18"
         height="18"

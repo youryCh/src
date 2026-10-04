@@ -14,6 +14,7 @@ export default function Address() {
     <Space className={styles.container} vertical>
       <Space>
         <Image
+          className={styles.invertIcon}
           alt="home image"
           src="/home.svg"
           width="18"

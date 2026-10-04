@@ -6,11 +6,11 @@ import {useRouter} from 'next/navigation';
 import Image from 'next/image';
 
 import {DEFAULT_PATH} from '@/app/_utils/constants';
-import {MAIN_TITLE} from '@/app/_utils/typography';
 import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
 import Address from '@/app/_components/address/Address';
 import SignUpModal from '@/app/_components/modals/SignUpModal';
 import NavigationMenu from '@/app/_components/navigationMenu/NavigationMenu';
+import ThemeButton from '@/app/_components/themeButton/ThemeButton';
 
 import styles from './header.module.scss';
 
@@ -29,10 +29,10 @@ const Header: FC = () => {
         <div className={styles.menuContainer}>
           <Image
             className={styles.cursorPointer}
+            alt="логотип"
+            src="/logo.svg"
             width="182"
             height="80"
-            src="/logo.svg"
-            alt="logo"
             onClick={() => router.push(DEFAULT_PATH)}
           />
 
@@ -42,6 +42,7 @@ const Header: FC = () => {
         <Space className={styles.rightActions}>
           <div className={styles.desktopInfo}>
             <Address />
+            <ThemeButton />
             <SocialButtons />
           </div>
 
@@ -58,6 +59,7 @@ const Header: FC = () => {
             type="text"
             icon={
               <Image
+                className={styles.invertIcon}
                 alt="menu"
                 src="/menu.svg"
                 width="40"
@@ -74,8 +76,19 @@ const Header: FC = () => {
       <Drawer
         className={styles.drawer}
         placement="top"
-        size={450}
-        title={MAIN_TITLE}
+        size={510}
+        styles={{header: {padding: '0 24px'}}}
+        title={
+          <div className={styles.mobileMenuLogo}>
+            <Image
+              className={styles.cursorPointer}
+              alt="логотип"
+              src="/logo.svg"
+              width="182"
+              height="80"
+            />
+          </div>
+        }
         closable={{placement: 'end'}}
         open={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
@@ -88,7 +101,7 @@ const Header: FC = () => {
 
         <div className={styles.mobileInfo}>
           <Divider />
-
+          <ThemeButton />
           <Address />
 
           <div style={{marginTop: 16}}>
@@ -107,7 +120,6 @@ const Header: FC = () => {
       </Drawer>
 
       <Divider className={styles.divider} />
-
       <SignUpModal isOpen={isModalOpen} onCancel={() => setIsModalOpen(false)} />
     </Fragment>
   );

@@ -6,6 +6,10 @@
   font-size: 14px;
 }
 
+:global(html.dark) .invertIcon {
+  filter: invert(.45) brightness(2);
+}
+
 @media (max-width: 1080px) {
   .container {
     display: none !important;

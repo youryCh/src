@@ -27,8 +27,14 @@
   cursor: pointer;
 }
 
+:global(html.dark) .cursorPointer,
+:global(html.dark) .invertIcon {
+  filter: invert(.45) brightness(2);
+}
+
 .burgerButton {
-  display: none !important; 
+  display: none !important;
+  margin-top: 8px;
 }
 
 .desktopMenu {
@@ -50,6 +56,10 @@
   font-size: 18px !important;
 }
 
+.mobileMenuLogo {
+  justify-self: start;
+}
+
 .mobileInfo {
   margin-top: auto;
 }
@@ -63,10 +73,6 @@
 }
 
 @media (max-width: 768px) {
-  // .desktopMenu {
-  //   display: none !important;
-  // }
-
   .desktopInfo {
     display: none !important;
   }
@@ -81,10 +87,6 @@
 }
 
 @media (max-width: 480px) {
-  // .desktopMenu {
-  //   display: none !important;
-  // }
-
   .desktopInfo {
     display: none !important;
   }
