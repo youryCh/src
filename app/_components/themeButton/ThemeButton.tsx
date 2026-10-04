@@ -11,14 +11,16 @@ import {useTheme} from 'next-themes';
 const ThemeButton: FC = () => {
   const {setTheme, theme} = useTheme();
 
+  const isDarkTheme = theme === 'dark';
+
   return (
     <Switch
       size="medium"
-      defaultChecked={false}
+      defaultChecked={isDarkTheme}
       checkedChildren={
         <Flex justify="flex-start" align="center">
           <Image
-            alt="тёмная тема"
+            alt="Включить тёмную тему"
             src="/moon.svg"
             width={14}
             height={14}
@@ -28,14 +30,14 @@ const ThemeButton: FC = () => {
       unCheckedChildren={
         <Flex justify="flex-start" align="center">
           <Image
-            alt="светлая тема"
+            alt="Включить светлую тему"
             src="/sun.svg"
             width={14}
             height={14}
           />
         </Flex>
       }
-      onChange={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      onChange={() => setTheme(isDarkTheme ? 'light' : 'dark')}
     />
   );
 };
