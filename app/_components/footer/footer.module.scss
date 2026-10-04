@@ -31,6 +31,10 @@
   }
 }
 
+:global(html.dark) .invertIcon {
+  filter: invert(.45) brightness(2);
+}
+
 @media (max-width: 768px) {
   .container {
     display: flex;

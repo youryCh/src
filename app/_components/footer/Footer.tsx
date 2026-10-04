@@ -20,6 +20,7 @@ const Footer: FC = () => (
 
     <div className={styles.container}>
       <Image
+        className={styles.invertIcon}
         width="182"
         height="100"
         src="/logo.svg"
@@ -27,7 +28,6 @@ const Footer: FC = () => (
       />
 
       <Address />
-
       <SocialButtons />
 
       <Typography>

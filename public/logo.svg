@@ -6,7 +6,7 @@
  preserveAspectRatio="xMidYMid meet">
 
 <g transform="translate(0.000000,809.000000) scale(0.100000,-0.100000)"
-fill="var(--foreground)" stroke="none">
+fill="currentColor" stroke="none">
 <path d="M3695 6831 c-28 -12 -115 -106 -159 -172 l-37 -56 -37 34 c-95 89
 -116 102 -182 112 -91 15 -148 14 -235 -6 l-75 -16 -34 -56 c-19 -31 -47 -87
 -62 -126 -15 -38 -30 -73 -33 -77 -4 -5 -47 10 -96 32 -131 58 -214 52 -381

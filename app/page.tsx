@@ -69,6 +69,7 @@ export default function Home() {
               className={styles.card}
               cover={
                 <Image 
+                  className={styles.invertCard}
                   alt={title}
                   src={img}
                   width="0"
