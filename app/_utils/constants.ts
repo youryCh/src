@@ -32,7 +32,7 @@ export const SERVICES = [
     id: 5,
     title: 'Ремонт АВР и ИБП',
     desc: 'Диагностика и ремонт систем автоматического ввода резерва и источников бесперебойного питания.',
-    img: '/electronicsRepair.svg'
+    img: '/electronicsRepair2.svg'
   },
   {
     id: 6,
