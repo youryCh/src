@@ -1,7 +1,10 @@
+/* eslint-disable @next/next/no-img-element */
+
 import './global.scss';
 import type {Metadata} from 'next';
 import {AntdRegistry} from '@ant-design/nextjs-registry';
 import {ThemeProvider} from 'next-themes';
+import Script from 'next/script';
 
 import {MAIN_TITLE} from '@/app/_utils/typography';
 import Header from '@/app/_components/header/Header';
@@ -10,16 +13,17 @@ import MessageFloatButton from '@/app/_components/messageFloatButton/MessageFloa
 
 import styles from './layout.module.scss';
 import AntdThemeProvider from './providers';
+import MetrikaTracker from './metrika-tracker';
 
 export const metadata: Metadata = {
   title: MAIN_TITLE,
-  description: "Сайт компании Специализированный Ремонтный Центр",
+  description: "Сайт компании Специализированный Ремонтный Центр"
 };
 
 /**
  * Main App layout.
  */
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({children}: LayoutProps<'/'>) {
   return (
     <html lang="ru" suppressHydrationWarning>
       <body className={styles.container}>
@@ -37,10 +41,43 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               </main>
 
               <Footer />
+
               <MessageFloatButton />
             </AntdThemeProvider>
           </ThemeProvider>
         </AntdRegistry>
+
+        <Script id="yandex-metrika" strategy="afterInteractive">
+          {`
+            (function(m,e,t,r,i,k,a){
+                m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                m[i].l=1*new Date();
+                for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+                k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+            })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113520263', 'ym');
+
+            ym(113520263, 'init', {
+                defer: true,
+                webvisor: true,
+                clickmap: true,
+                ecommerce: "dataLayer",
+                accurateTrackBounce: true,
+                trackLinks: true
+            });
+          `}
+        </Script>
+
+        <MetrikaTracker />
+
+        <noscript>
+          <div>
+            <img
+              alt=""
+              src="https://mc.yandex.ru/watch/113520263"
+              style={{position: 'absolute', left: '-9999px'}}
+            />
+          </div>
+        </noscript>
       </body>
     </html>
   );
