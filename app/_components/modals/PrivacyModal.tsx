@@ -5,7 +5,7 @@ import Title from 'antd/es/typography/Title';
 import Text from 'antd/es/typography/Text';
 import Typography from 'antd/es/typography/Typography';
 
-import {POLICY_LAST_UPDATED} from '@/app/_utils/constants';
+import {POLICY_LAST_UPDATED} from '@/app/_utils/typography';
 
 import type {IModalProps} from './types';
 

@@ -1,9 +1,12 @@
+'use client';
+
 import type {FC} from 'react';
 import {Button, Space} from 'antd';
 import Image from 'next/image';
 
 import {formatPhoneForHref} from '@/app/_utils/helpers';
 import {MAIN_PHONE} from '@/app/_utils/typography';
+import {MAX_LINK, VK_LINK} from '@/app/_utils/constants';
 
 import styles from './socialButtons.module.scss';
 
@@ -40,7 +43,7 @@ const SocialButtons: FC = () => (
           height="30"
         />
       } 
-      href="https://vk.ru"
+      href={VK_LINK}
       target="_blank"
     />
 
@@ -56,7 +59,7 @@ const SocialButtons: FC = () => (
           height="30"
         />
       }
-      href="https://web.max.ru"
+      href={MAX_LINK}
       target="_blank"
     />
   </Space>
