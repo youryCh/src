@@ -1,7 +1,7 @@
 'use client';
 
 import type {FC} from 'react';
-import {Card, Masonry} from 'antd';
+import {Card, Masonry, Watermark} from 'antd';
 import Image from 'next/image';
 
 import {WORK_PHOTOS} from '@/app/_utils/constants';
@@ -17,18 +17,20 @@ const WorkMasonry: FC = () => (
     columns={{xs: 1, sm: 2, lg: 3}}
     gutter={{xs: 8, sm: 12, md: 16}}
     itemRender={({data, height}) => (
-      <Card
-        className={styles.photo}
-        size="small"
-        style={{height}}
-        cover={
-          <Image
-            alt="Наши работы"
-            src={data.src}
-            fill
+      <Watermark image="/logo_watermark.svg">
+        <Card
+          className={styles.photo}
+          size="small"
+          style={{height}}
+          cover={
+            <Image
+              alt="Наши работы"
+              src={data.src}
+              fill
+            />
+          }
           />
-        }
-      />
+        </Watermark>
     )}
   />
 );
