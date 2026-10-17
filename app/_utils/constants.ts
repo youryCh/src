@@ -2,7 +2,7 @@ import type {MasonryItemType} from 'antd/es/masonry/MasonryItem';
 
 export const DEFAULT_PATH = '/';
 export const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLp8RYJrqpJFhrXxWcxWBQbrDB9hKRPaUR0E4GyjGWnj6sox48';
-export const VK_LINK = 'https://vk.ru';
+export const VK_LINK = 'https://vk.ru/specremcenter';
 
 export const SERVICES = [
   {

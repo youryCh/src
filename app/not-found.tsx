@@ -15,7 +15,12 @@ export default function NotFound() {
       title="404"
       subTitle="Запрашиваемая вами страница не существует"
       extra={
-        <Link href={DEFAULT_PATH} passHref>
+        <Link
+          href={DEFAULT_PATH}
+          scroll={false}
+          prefetch={false}
+          passHref
+        >
           <Button type="primary">На главную</Button>
         </Link>
       }

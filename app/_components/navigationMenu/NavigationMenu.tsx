@@ -6,7 +6,6 @@ import {usePathname} from 'next/navigation';
 import Link from 'next/link';
 
 import {TMenuItem} from '@/app/_types/common';
-import {DEFAULT_PATH} from '@/app/_utils/constants';
 
 import styles from './navigationMenu.module.scss';
 
@@ -14,19 +13,19 @@ type TNavigationMenuProps = Pick<MenuProps, 'mode' | 'className' | 'onClick'>;
 
 const MENU_ITEMS: TMenuItem[] = [
  {
-    label: <Link href="/">Услуги</Link>,
+    label: <Link href="/" prefetch={false}>Услуги</Link>,
     key: '/'
   },
   {
-    label: <Link href="/work">Работы</Link>,
+    label: <Link href="/work" prefetch={false}>Работы</Link>,
     key: '/work/'
   },
   {
-    label: <Link href="/about">О нас</Link>,
+    label: <Link href="/about" prefetch={false}>О нас</Link>,
     key: '/about/'
   },
   {
-    label: <Link href="/contacts">Контакты</Link>,
+    label: <Link href="/contacts" prefetch={false}>Контакты</Link>,
     key: '/contacts/'
   }
 ];
@@ -47,7 +46,7 @@ const NavigationMenu: FC<TNavigationMenuProps> = ({
       className={className}
       mode={mode}
       items={MENU_ITEMS}
-      selectedKeys={[pathname || DEFAULT_PATH]}
+      selectedKeys={[pathname]}
       onClick={onClick}
     />
   );
