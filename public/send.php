@@ -15,7 +15,7 @@ if (!$input) {
     exit;
 }
 
-$to = "xolmes@ya.ru";
+$to = "SpecializedRepairCenter@yandex.ru";
 $subject = "Новая запись на услугу с сайта";
 
 if ($input['messageType'] === 'signup') {

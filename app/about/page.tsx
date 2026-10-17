@@ -157,7 +157,7 @@ export default function About() {
         </Paragraph>
 
         <Paragraph>
-          <Link href="/contacts">Оставьте заявку</Link> — поможем подобрать генераторную установку и рассчитать стоимость решения под ваш объект.
+          <Link href="/contacts" scroll={false} prefetch={false}>Оставьте заявку</Link> — поможем подобрать генераторную установку и рассчитать стоимость решения под ваш объект.
         </Paragraph>
       </Typography>
     </div>

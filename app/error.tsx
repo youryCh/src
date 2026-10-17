@@ -2,12 +2,7 @@
 
 import {Button, Result} from 'antd';
 
-/**
- * @prop {() => void} reset Reset page method.
- */
-interface IErrorProps {
-  reset: () => void;
-}
+import type {IErrorProps} from '@/app/_types/common';
 
 /**
  * Error page.
