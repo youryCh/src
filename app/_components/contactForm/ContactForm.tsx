@@ -3,8 +3,8 @@
 import {Fragment, useState, type FC} from 'react';
 import {Button, Checkbox, Form, Input, notification} from 'antd';
 import TextArea from 'antd/es/input/TextArea';
+import Link from 'next/link';
 
-import PrivacyModal from '@/app/_components/modals/PrivacyModal';
 import {MESSAGE_TYPE} from '@/app/_types/enums';
 
 import styles from './contactForm.module.scss';
@@ -25,7 +25,6 @@ interface IForm {
  */
 const ContactForm: FC = () => {
   const [loading, setLoading] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
 
   const [form] = Form.useForm();
@@ -129,16 +128,7 @@ const ContactForm: FC = () => {
         >
           <Checkbox checked={isChecked} onChange={(e) => setIsChecked(e.target.checked)}>
             {`Я согласен на обработку `}
-
-            <a 
-              href="#privacy" 
-              onClick={(e) => {
-                e.preventDefault();
-                setIsModalOpen(true);
-              }}
-            >
-              персональных данных
-            </a>
+            <Link href="/politics/" >персональных данных</Link>
           </Checkbox>
         </Form.Item>
 
@@ -154,8 +144,6 @@ const ContactForm: FC = () => {
           </Button>
         </Form.Item>
       </Form>
-
-      <PrivacyModal isOpen={isModalOpen} onCancel={() => setIsModalOpen(false)} />
     </Fragment>
   );
 };

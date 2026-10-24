@@ -1,7 +1,7 @@
 'use client';
 
 import {Alert, Button} from 'antd';
-import {type FC, useState} from 'react';
+import {type FC, useEffect, useState} from 'react';
 
 import styles from './styles.module.scss';
 
@@ -9,12 +9,19 @@ import styles from './styles.module.scss';
  * Cookies agreement banner.
  */
 const CookieBanner: FC = () => {
-  const [isAccepted, setIsAccepted] = useState(localStorage.getItem('cookiesAccepted') === 'true');
+  const [isAccepted, setIsAccepted] = useState<boolean>(true);
 
   const handleAccept = () => {
     localStorage.setItem('cookiesAccepted', 'true');
     setIsAccepted(true);
   };
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIsAccepted(localStorage.getItem('cookiesAccepted') === 'true');
+    }
+  }, [setIsAccepted]);
 
   if (isAccepted === true) return null;
 
