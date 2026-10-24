@@ -16,7 +16,7 @@ const WorkMasonry: FC = () => (
     items={WORK_PHOTOS}
     columns={{xs: 1, sm: 2, lg: 3}}
     gutter={{xs: 8, sm: 12, md: 16}}
-    itemRender={({data, height}) => (
+    itemRender={({data, height, index}) => (
       <Watermark image="/logo_watermark.svg">
         <Card
           className={styles.photo}
@@ -25,7 +25,10 @@ const WorkMasonry: FC = () => (
           cover={
             <Image
               alt="Наши работы"
+              sizes="(max-width: 576px) 100vw, (max-width: 992px) 50vw, 33vw"
+              style={{objectFit: 'cover'}}
               src={data.src}
+              priority={index <= 3}
               fill
             />
           }

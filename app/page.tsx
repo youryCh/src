@@ -8,7 +8,7 @@ import Paragraph from 'antd/es/typography/Paragraph';
 
 import Phone from '@/app/_components/phone/Phone';
 import UspButtons from '@/app/_components/uspButtons/UspButtons';
-import WorkDescription from '@/app/_components/wokrDescription/WorkDescription';
+import WorkDescription from '@/app/_components/workDescription/WorkDescription';
 import {MAIN_TITLE} from '@/app/_utils/typography';
 import {SERVICES} from '@/app/_utils/constants';
 

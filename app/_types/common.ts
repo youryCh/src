@@ -15,3 +15,12 @@ export interface IErrorProps {
   error: Error & {digest?: string};
   reset: () => void;
 }
+
+/**
+ * @prop {boolean} isOpen open modal flag.
+ * @prop {() => void} onCancel cancel modal handler.
+ */
+export interface IModalProps {
+  isOpen: boolean;
+  onCancel: () => void;
+}

@@ -2,12 +2,11 @@
 
 import {Fragment, useState, type FC} from 'react';
 import {Modal, Form, Select, Input, notification, Checkbox} from 'antd';
+import Link from 'next/link';
 
 import {SERVICE_TYPE} from '@/app/_utils/constants';
 import {MESSAGE_TYPE} from '@/app/_types/enums';
-
-import PrivacyModal from './PrivacyModal';
-import type {IModalProps} from './types';
+import type {IModalProps} from '@/app/_types/common';
 
 /**
  * Sign up modal window.
@@ -15,7 +14,6 @@ import type {IModalProps} from './types';
 const SignUpModal: FC<IModalProps> = ({isOpen, onCancel}) => {
   const [loading, setLoading] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [form] = Form.useForm();
   const [api, contextHolder] = notification.useNotification();
@@ -147,21 +145,18 @@ const SignUpModal: FC<IModalProps> = ({isOpen, onCancel}) => {
             <Checkbox checked={isChecked} onChange={(e) => setIsChecked(e.target.checked)}>
               {`Я согласен на обработку `}
 
-              <a 
-                href="#privacy" 
-                onClick={(e) => {
-                  e.preventDefault();
-                  setIsModalOpen(true);
+              <Link
+                href="/politics/" 
+                onClick={() => {
+                  onCancel();
                 }}
               >
                 персональных данных
-              </a>
+              </Link>
             </Checkbox>
           </Form.Item>
         </Form>
       </Modal>
-
-      <PrivacyModal isOpen={isModalOpen} onCancel={() => setIsModalOpen(false)} />
     </Fragment>
   );
 };
