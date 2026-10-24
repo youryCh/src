@@ -10,6 +10,7 @@ import {MAIN_TITLE} from '@/app/_utils/typography';
 import Header from '@/app/_components/header/Header';
 import Footer from '@/app/_components/footer/Footer';
 import MessageFloatButton from '@/app/_components/messageFloatButton/MessageFloatButton';
+import CookiesAlert from '@/app/_components/alert/CookiesAlert';
 
 import styles from './layout.module.scss';
 import AntdThemeProvider from './providers';
@@ -43,6 +44,8 @@ export default function RootLayout({children}: LayoutProps<'/'>) {
               <Footer />
 
               <MessageFloatButton />
+
+              <CookiesAlert />
             </AntdThemeProvider>
           </ThemeProvider>
         </AntdRegistry>
