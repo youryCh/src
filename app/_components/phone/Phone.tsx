@@ -3,7 +3,6 @@ import {Space} from 'antd';
 import Image from 'next/image';
 
 import {formatPhoneForHref} from '@/app/_utils/helpers';
-import {MAIN_PHONE} from '@/app/_utils/typography';
 
 import styles from './phone.module.scss';
 
@@ -31,8 +30,8 @@ const Phone: FC<IPhone> = ({className, withIcon = true}) => (
       />
     )}
 
-    <a href={`tel:${formatPhoneForHref(MAIN_PHONE)}`}>
-      <span className={className}>{MAIN_PHONE}</span>
+    <a href={`tel:${formatPhoneForHref(process.env.NEXT_PUBLIC_MAIN_PHONE)}`}>
+      <span className={className}>{process.env.NEXT_PUBLIC_MAIN_PHONE}</span>
     </a>
   </Space>
 );

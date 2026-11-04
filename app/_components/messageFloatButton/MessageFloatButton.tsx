@@ -5,8 +5,6 @@ import {FloatButton} from 'antd';
 import Image from 'next/image';
 
 import {formatPhoneForHref} from '@/app/_utils/helpers';
-import {MAIN_PHONE} from '@/app/_utils/typography';
-import {MAX_LINK, VK_LINK} from '@/app/_utils/constants';
 
 /**
  * Global message float button.
@@ -27,7 +25,7 @@ const MessageFloatButton: FC = () => (
   >
     <FloatButton
       tooltip="Написать в ВК"
-      href={VK_LINK}
+      href={process.env.NEXT_PUBLIC_VK_PATH}
       target="_blank"
       icon={
         <Image
@@ -40,7 +38,7 @@ const MessageFloatButton: FC = () => (
 
     <FloatButton
       tooltip="Написать в Макс"
-      href={MAX_LINK}
+      href={process.env.NEXT_PUBLIC_MAX_PATH}
       target="_blank"
       icon={
         <Image
@@ -53,7 +51,7 @@ const MessageFloatButton: FC = () => (
 
     <FloatButton
       tooltip="Позвонить"
-      href={`tel:${formatPhoneForHref(MAIN_PHONE)}`}
+      href={`tel:${formatPhoneForHref(process.env.NEXT_PUBLIC_MAIN_PHONE)}`}
       icon={
         <Image
           alt="Позвонить нам"

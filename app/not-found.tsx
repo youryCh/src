@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import {Button, Result} from 'antd';
 
-import {DEFAULT_PATH} from '@/app/_utils/constants';
-
 /**
  * Main Not Found page.
  */
@@ -16,7 +14,7 @@ export default function NotFound() {
       subTitle="Запрашиваемая вами страница не существует"
       extra={
         <Link
-          href={DEFAULT_PATH}
+          href={process.env.NEXT_PUBLIC_DEFAULT_PATH as string}
           scroll={false}
           prefetch={false}
           passHref
