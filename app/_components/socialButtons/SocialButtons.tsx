@@ -5,8 +5,6 @@ import {Button, Space} from 'antd';
 import Image from 'next/image';
 
 import {formatPhoneForHref} from '@/app/_utils/helpers';
-import {MAIN_PHONE} from '@/app/_utils/typography';
-import {MAX_LINK, VK_LINK} from '@/app/_utils/constants';
 
 import styles from './socialButtons.module.scss';
 
@@ -28,7 +26,7 @@ const SocialButtons: FC = () => (
           height="30"
         />
       } 
-      href={`tel:${formatPhoneForHref(MAIN_PHONE)}`}
+      href={`tel:${formatPhoneForHref(process.env.NEXT_PUBLIC_MAIN_PHONE)}`}
     />
 
     <Button 
@@ -43,7 +41,7 @@ const SocialButtons: FC = () => (
           height="30"
         />
       } 
-      href={VK_LINK}
+      href={process.env.NEXT_PUBLIC_VK_PATH}
       target="_blank"
     />
 
@@ -59,7 +57,7 @@ const SocialButtons: FC = () => (
           height="30"
         />
       }
-      href={MAX_LINK}
+      href={process.env.NEXT_PUBLIC_MAX_PATH}
       target="_blank"
     />
   </Space>

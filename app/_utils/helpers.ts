@@ -3,4 +3,4 @@
  *
  * @param {string} phone Phone string.
  */
-export const formatPhoneForHref = (phone: string) => phone.replace(/[^\d+]/g, '');
+export const formatPhoneForHref = (phone: string = '') => phone.replace(/[^\d+]/g, '');

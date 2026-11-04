@@ -1,6 +1,10 @@
 {
-  "name": "src",
+  "name": "SRC",
   "version": "0.1.0",
+  "author": {
+    "name": "Yuri Cherepanov",
+    "email": "xolmes@ya.ru"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",

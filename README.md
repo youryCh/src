@@ -1,19 +1,37 @@
-SRC project
+# Сайт компании Специализированный Ремонтный Центр.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Это Next.js SSG приложение, использует статический экспорт, так как размещается на виртуальном хосте.
 
-## Getting Started
+## Запуск
 
-First, run the development server:
+- `pnpm install` - установка зависимостей.
+- `pnpm next dev` - локальный запуск на [http://localhost:3000](http://localhost:3000).
+- `pnpm next build` - сборка приложения.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Сборка и деплой
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Для публикации проекта необязательно пушить на GitHub, нужно просто доставить новую сборку на хост.
+
+- `pnpm next build` - проракшн сборка приложения
+- весь дистрибутив в директории `out` архивируем в `.7z`
+- закидываем на хост и распаковываем
+
+## Переменные
+
+- `.env.local` - основные переменные проекта: телефон, адрес, ссылки
+- `src/_utils/constants.ts` - различные текстовые и пр. константы
+- `src/_utils/typography.ts` - основная типографика
+- `public/send.php` - тут на 18 строке хранится почта сайта
+
+## Конфиги
+
+- `public/` - вообще все статичные файлы: картинки, иконки и пр.
+- `public/.htaccess` - дополнительный конфиг Apache сервера
+- `public/send.php` - мини бекенд на php
+- `public/` - там же лежат: `sitemap.xml`, `robots.txt`, `yandex_[hash].html` - метрика
+
+## API
+
+- `POST /send.php` - получение данных формы с клиента, отправка на почту сайта.
+
+Если остались вопросы по проекту - почта в `package.json`.

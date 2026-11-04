@@ -3,7 +3,6 @@ import styles from './page.module.scss';
 import Title from 'antd/es/typography/Title';
 import Paragraph from 'antd/es/typography/Paragraph';
 
-import {MAIN_ADDRESS, MAIN_PHONE} from '@/app/_utils/typography';
 import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
 import ContactForm from '@/app/_components/contactForm/ContactForm';
 
@@ -25,8 +24,8 @@ export default function Contacts() {
           xs={24}
           sm={12}
         >
-          <Paragraph className={styles.paragraph}>{MAIN_ADDRESS}</Paragraph>
-          <Paragraph className={styles.paragraph}>{`Телефон: ${MAIN_PHONE}`}</Paragraph>
+          <Paragraph className={styles.paragraph}>{process.env.NEXT_PUBLIC_MAIN_ADDRESS}</Paragraph>
+          <Paragraph className={styles.paragraph}>{`Телефон: ${process.env.NEXT_PUBLIC_MAIN_PHONE}`}</Paragraph>
           <Paragraph>Наши соцсети:</Paragraph>
           <SocialButtons />
         </Col>

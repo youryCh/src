@@ -2,13 +2,18 @@
 
 import {type FC, Fragment, useState} from 'react';
 import {Button, Space} from 'antd';
+import dynamic from 'next/dynamic';
 
 import Phone from '@/app/_components/phone/Phone';
-import SignUpModal from '@/app/_components/modals/SignUpModal';
 
+/**
+ * @prop {string} [className] Phone button className.
+ */
 interface IUspButtons {
   className?: string;
 }
+
+const SignUpModal = dynamic(() => import('@/app/_components/modals/SignUpModal'), {ssr: false});
 
 /**
  * Uniq Selling Point buttons component.
@@ -40,7 +45,7 @@ const UspButtons: FC<IUspButtons> = ({className}) => {
         </Button>
       </Space>
 
-      <SignUpModal isOpen={isModalOpen} onCancel={onModalCancel} />
+      {isModalOpen && <SignUpModal isOpen={isModalOpen} onCancel={onModalCancel} />}
     </Fragment>
   );
 };

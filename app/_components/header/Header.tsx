@@ -4,15 +4,16 @@ import {Divider, Button, Space, Drawer} from 'antd';
 import {type FC, Fragment, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 
-import {DEFAULT_PATH} from '@/app/_utils/constants';
 import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
 import Address from '@/app/_components/address/Address';
-import SignUpModal from '@/app/_components/modals/SignUpModal';
 import NavigationMenu from '@/app/_components/navigationMenu/NavigationMenu';
 import ThemeButton from '@/app/_components/themeButton/ThemeButton';
 
 import styles from './header.module.scss';
+
+const SignUpModal = dynamic(() => import('@/app/_components/modals/SignUpModal'), {ssr: false});
 
 /**
  * Main header component.
@@ -33,7 +34,7 @@ const Header: FC = () => {
             src="/logo.svg"
             width="182"
             height="80"
-            onClick={() => router.push(DEFAULT_PATH)}
+            onClick={() => router.push(process.env.NEXT_PUBLIC_DEFAULT_PATH as string)}
           />
 
           <NavigationMenu />
@@ -120,7 +121,8 @@ const Header: FC = () => {
       </Drawer>
 
       <Divider className={styles.divider} />
-      <SignUpModal isOpen={isModalOpen} onCancel={() => setIsModalOpen(false)} />
+
+      {isModalOpen && <SignUpModal isOpen={isModalOpen} onCancel={() => setIsModalOpen(false)} />}
     </Fragment>
   );
 }

@@ -1,7 +1,6 @@
 import {Space, Typography} from 'antd';
 import Image from 'next/image';
 
-import {MAIN_ADDRESS} from '@/app/_utils/typography';
 import Phone from '@/app/_components/phone/Phone';
 
 import styles from './address.module.scss';
@@ -21,7 +20,7 @@ export default function Address() {
           height="18"
         />
 
-        <Typography>{MAIN_ADDRESS}</Typography>
+        <Typography>{process.env.NEXT_PUBLIC_MAIN_ADDRESS}</Typography>
       </Space>
 
       <Phone className={styles.phone} />
