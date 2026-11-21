@@ -108,10 +108,10 @@ const ContactForm: FC = () => {
 
         <Form.Item name="message" label="Ваше сообщение">
           <TextArea
-            style={{height: 100, resize: 'none'}}
+            autoSize={{minRows: 4, maxRows: 10}}
             placeholder="Ваше сообщение"
             size="large"
-            maxLength={100}
+            maxLength={1000}
             allowClear
           />
         </Form.Item>

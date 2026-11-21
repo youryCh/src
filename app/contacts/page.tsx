@@ -1,10 +1,16 @@
 import {Col, Row} from 'antd';
+import type {Metadata} from 'next';
 import styles from './page.module.scss';
 import Title from 'antd/es/typography/Title';
 import Paragraph from 'antd/es/typography/Paragraph';
 
 import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
 import ContactForm from '@/app/_components/contactForm/ContactForm';
+import {CONTACTS_PAGE_META_TITLE} from '@/app/_utils/typography';
+
+export const metadata: Metadata = {
+  title: CONTACTS_PAGE_META_TITLE
+};
 
 /**
  * Contacts page.
