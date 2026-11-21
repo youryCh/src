@@ -6,7 +6,7 @@ import {AntdRegistry} from '@ant-design/nextjs-registry';
 import {ThemeProvider} from 'next-themes';
 import Script from 'next/script';
 
-import {MAIN_TITLE} from '@/app/_utils/typography';
+import {MAIN_PAGE_META_DESCRIPTION, MAIN_PAGE_META_TITLE} from '@/app/_utils/typography';
 import Header from '@/app/_components/header/Header';
 import Footer from '@/app/_components/footer/Footer';
 import MessageFloatButton from '@/app/_components/messageFloatButton/MessageFloatButton';
@@ -17,8 +17,8 @@ import AntdThemeProvider from './providers';
 import MetrikaTracker from './metrika-tracker';
 
 export const metadata: Metadata = {
-  title: MAIN_TITLE,
-  description: "Сайт компании Специализированный Ремонтный Центр"
+  title: MAIN_PAGE_META_TITLE,
+  description: MAIN_PAGE_META_DESCRIPTION
 };
 
 /**
