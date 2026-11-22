@@ -1,3 +1,4 @@
+import type {Metadata} from 'next';
 import {Divider, Typography} from 'antd';
 import Title from 'antd/es/typography/Title';
 import Paragraph from 'antd/es/typography/Paragraph';
@@ -5,6 +6,10 @@ import Text from 'antd/es/typography/Text';
 import Link from 'next/link';
 
 import styles from './page.module.scss';
+
+export const metadata: Metadata = {
+  title: 'О нас'
+};
 
 /**
  * About page.

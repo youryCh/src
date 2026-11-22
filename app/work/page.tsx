@@ -1,8 +1,13 @@
+import type {Metadata} from 'next';
 import Title from 'antd/es/typography/Title';
 
 import WorkMasonry from '@/app/_components/masonry/WorkMasonry';
 
 import styles from './page.module.scss';
+
+export const metadata: Metadata = {
+  title: 'Наши работы'
+};
 
 /**
  * Work presentation page.

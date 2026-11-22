@@ -1,4 +1,5 @@
 import {Fragment} from 'react';
+import type {Metadata} from 'next';
 import {Card, Col, Divider, Row, Space} from 'antd';
 import {Meta} from 'antd/es/list/Item';
 import Image from 'next/image';
@@ -9,10 +10,15 @@ import Paragraph from 'antd/es/typography/Paragraph';
 import Phone from '@/app/_components/phone/Phone';
 import UspButtons from '@/app/_components/uspButtons/UspButtons';
 import WorkDescription from '@/app/_components/workDescription/WorkDescription';
-import {MAIN_TITLE} from '@/app/_utils/typography';
+import {MAIN_PAGE_META_DESCRIPTION, MAIN_PAGE_META_TITLE, MAIN_TITLE} from '@/app/_utils/typography';
 import {SERVICES} from '@/app/_utils/constants';
 
 import styles from './layout.module.scss';
+
+export const metadata: Metadata = {
+  title: MAIN_PAGE_META_TITLE,
+  description: MAIN_PAGE_META_DESCRIPTION
+};
 
 /**
  * Home page.

@@ -1,12 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 
 import './global.scss';
-import type {Metadata} from 'next';
 import {AntdRegistry} from '@ant-design/nextjs-registry';
 import {ThemeProvider} from 'next-themes';
 import Script from 'next/script';
 
-import {MAIN_PAGE_META_DESCRIPTION, MAIN_PAGE_META_TITLE} from '@/app/_utils/typography';
 import Header from '@/app/_components/header/Header';
 import Footer from '@/app/_components/footer/Footer';
 import MessageFloatButton from '@/app/_components/messageFloatButton/MessageFloatButton';
@@ -15,11 +13,6 @@ import CookiesAlert from '@/app/_components/alert/CookiesAlert';
 import styles from './layout.module.scss';
 import AntdThemeProvider from './providers';
 import MetrikaTracker from './metrika-tracker';
-
-export const metadata: Metadata = {
-  title: MAIN_PAGE_META_TITLE,
-  description: MAIN_PAGE_META_DESCRIPTION
-};
 
 /**
  * Main App layout.
