@@ -1,11 +1,10 @@
-import {Typography} from 'antd';
 import type {FC} from 'react';
 import Image from 'next/image';
 
-import {MAIN_TITLE} from '@/app/_utils/typography';
 import SocialButtons from '@/app/_components/socialButtons/SocialButtons';
 import Address from '@/app/_components/address/Address';
 import NavigationMenu from '@/app/_components/navigationMenu/NavigationMenu';
+import {Copyright} from '@/app/_components/copyright/Copyright';
 
 import styles from './footer.module.scss';
 
@@ -29,10 +28,7 @@ const Footer: FC = () => (
 
       <Address />
       <SocialButtons />
-
-      <Typography>
-        {`© ${new Date().getFullYear()} ${MAIN_TITLE}`}
-      </Typography>
+      <Copyright />
     </div>
   </div>
 );
